@@ -1,0 +1,25 @@
+---
+- name: Deploy Student Feedback App
+  hosts: local
+  become: yes
+
+  tasks:
+
+    - name: Stop and remove old container
+      shell: docker rm -f feedback-app || true
+
+    - name: Run new Docker container
+      shell: >
+        docker run -d
+        --name feedback-app
+        --restart unless-stopped
+        -p 5000:5000
+        student-feedback-app:latest
+
+    - name: Verify container is running
+      shell: docker ps | grep feedback-app
+      register: result
+
+    - name: Show container status
+      debug:
+        msg: "{{ result.stdout }}"

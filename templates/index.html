@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Feedback Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">📋 FeedbackFlow</div>
+      <div class="badge">Student Portal</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Share Your <span>Feedback</span></h1>
+      <p>Help us improve your learning experience. Every voice matters.</p>
+    </section>
+
+    <div class="layout">
+
+      <!-- Form -->
+      <div class="card form-card">
+        <div class="card-header">
+          <span class="card-icon">✏️</span>
+          <h2>Submit Feedback</h2>
+        </div>
+        <form action="/submit" method="POST">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Rahul Kumar" required/>
+          </div>
+          <div class="field">
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" name="feedback" rows="4" placeholder="Share your thoughts about the course or lab..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            Submit Feedback →
+          </button>
+        </form>
+      </div>
+
+      <!-- Feedback List -->
+      <div class="card feedback-card">
+        <div class="card-header">
+          <span class="card-icon">💬</span>
+          <h2>Recent Feedback</h2>
+          <span class="count">{{ feedbacks|length }}</span>
+        </div>
+
+        {% if feedbacks %}
+          <div class="feedback-list">
+            {% for name, feedback, created_at in feedbacks %}
+            <div class="feedback-item">
+              <div class="feedback-top">
+                <div class="avatar">{{ name[0].upper() }}</div>
+                <div class="feedback-meta">
+                  <strong>{{ name }}</strong>
+                  <span class="time">{{ created_at[:10] }}</span>
+                </div>
+              </div>
+              <p class="feedback-text">{{ feedback }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty">
+            <span>🎯</span>
+            <p>No feedback yet. Be the first!</p>
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Student Feedback System · Built with Flask + Docker + Jenkins + Ansible</p>
+  </footer>
+
+</body>
+</html>
